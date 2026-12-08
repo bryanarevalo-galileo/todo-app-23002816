@@ -1,6 +1,6 @@
 # To-do List 23002816
 
-Aplicación web móvil para gestionar tareas pendientes, hecha con Ionic 8 y Angular 20. Las tareas se guardan en el `localStorage` del navegador, así que no necesita servidor.
+Aplicación móvil para gestionar tareas pendientes, hecha con Ionic 8, Angular 20 y Capacitor. Las tareas se guardan en el dispositivo (`localStorage`), así que no necesita servidor.
 
 ## Funcionalidades
 
@@ -11,27 +11,28 @@ Aplicación web móvil para gestionar tareas pendientes, hecha con Ionic 8 y Ang
 | Tareas | `#/tareas` | Lista las tareas, permite marcarlas como completadas y eliminarlas. |
 | Detalle | `#/tareas/:id` | Muestra nombre, descripción, tipo y estado de una tarea. |
 
-## Requisitos
+## Generar la aplicación Android
 
-- Node.js 20 o superior
-- [pnpm](https://pnpm.io)
+Requisitos:
 
-## Uso
+- Node.js 20 o superior y [pnpm](https://pnpm.io)
+- JDK 21
+- Android SDK (se instala con [Android Studio](https://developer.android.com/studio)), con la variable `ANDROID_HOME` apuntando a él
 
 ```bash
+git clone https://github.com/bryanarevalo-galileo/todo-app-23002816.git
+cd todo-app-23002816
 pnpm install --frozen-lockfile
-pnpm start
+pnpm build:app
 ```
 
-Abre `http://localhost:4200`. Para verla como móvil, activa el modo dispositivo en las herramientas de desarrollo del navegador (`Cmd+Opt+I`, luego `Cmd+Shift+M`).
+`pnpm build:app` compila la app web, agrega la plataforma Android si no existe (`capacitor.config.ts` define el identificador `io.ionic.todoapp`), sincroniza y genera el APK con Gradle. El resultado queda en:
 
-Para generar la versión estática en `www/`:
-
-```bash
-pnpm build
+```text
+android/app/build/outputs/apk/debug/app-debug.apk
 ```
 
-`www/` se puede servir con cualquier servidor estático, por ejemplo `python3 -m http.server -d www`.
+Para instalarlo, copia el APK a un teléfono Android y ábrelo (hay que permitir la instalación de orígenes desconocidos), o arrástralo a un emulador de Android Studio.
 
 ## Estructura
 
@@ -45,6 +46,6 @@ src/app/
 
 ## Decisiones
 
-- Enrutamiento por hash (`#/...`): permite abrir la app desde cualquier hosting estático sin reglas de reescritura.
+- Enrutamiento por hash (`#/...`): evita reglas de reescritura de rutas al servir la app empaquetada.
 - Estado con signals de Angular: las pantallas se actualizan solas al agregar, completar o eliminar.
 - Sin `ionicons`: las pestañas usan solo texto para no añadir dependencias fuera del lockfile.
